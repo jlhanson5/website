@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamie Hanson, PhD | Medical College of Wisconsin</title>
+<meta name="description" content="Jamie Hanson, PhD, Associate Professor of Pediatrics at the Medical College of Wisconsin. Research on early life stress, brain development, and risk for psychopathology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fbfcfc; --ink: #18232f; --graphite: #5a6672; --rule: #dde2e6; --wash: #eef2f3;
+    --link: #00695f; --chart: #00897b;
+    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+    --sans: "Public Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --gutter: 10.5rem; --gap: 3rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #18202b; --ink: #e7ecef; --graphite: #9aa6b1; --rule: #2c3742; --wash: #1f2935;
+            --link: #4fc3b4; --chart: #14a89a; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.65 var(--serif);
+         font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 2rem; }
+
+  /* nav */
+  .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent);
+         backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+  .top .wrap { display: flex; align-items: baseline; justify-content: space-between; padding-top: .9rem; padding-bottom: .8rem; }
+  .brand { font: 500 1.125rem/1 var(--serif); color: var(--ink); text-decoration: none; }
+  .top nav a { font: 500 .875rem/1 var(--sans); color: var(--graphite); text-decoration: none; margin-left: 1.6rem; }
+  .top nav a:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; padding-top: 4.5rem; }
+  .hero h1 { font: 500 clamp(2.75rem, 6.5vw, 4.5rem)/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
+  .role { font: 400 1.0625rem/1.5 var(--sans); color: var(--graphite); margin: 1.1rem 0 0; }
+  .tagline { font: italic 400 1.5rem/1.4 var(--serif); margin: 1.6rem 0 0; max-width: 30em; }
+  .hero-links { font: 500 .9375rem/1 var(--sans); margin: 1.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
+  .photo { width: 156px; height: 156px; border-radius: 50%; object-fit: cover; filter: saturate(.9); }
+
+  .traj-wrap { position: relative; margin: 2.75rem 0 0; }
+  .traj { display: block; width: 100%; height: auto; overflow: visible; }
+  .traj-sm { display: none; }
+  .traj .tr { fill: none; stroke: var(--c); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+              animation: draw 2.2s cubic-bezier(.3,.6,.2,1) var(--d) forwards; opacity: .78; }
+  .traj .tr.bend { opacity: 1; }
+  .traj .stage { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 5; }
+  .traj .base { stroke: var(--graphite); stroke-opacity: .45; stroke-width: 1; }
+  .traj .origin { fill: var(--ink); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .stages { position: relative; height: 1.6rem; margin-top: -1.35rem; }
+  .stages span { position: absolute; transform: translateX(.6rem); font: 400 .8125rem/1 var(--sans); color: var(--graphite); }
+  .stages span:first-child { transform: translateX(1.8rem); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .traj .tr { animation: none; stroke-dashoffset: 0; }
+  }
+
+  /* sections: heading hangs in the margin column */
+  .sec { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gap);
+         padding: 3.5rem 0; border-top: 1px solid var(--rule); }
+  main > .sec:first-child { border-top: 0; padding-top: 2.5rem; }
+  .sec > h2 { font: 500 1.5rem/1.2 var(--serif); margin: 0; padding-top: .15rem; }
+  .sec > .body { min-width: 0; }
+  .body p { max-width: 36em; margin: 0 0 1.1rem; }
+  .body p.lead { font-size: 1.3125rem; line-height: 1.55; }
+
+  /* research */
+  .themes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 3rem; }
+  .theme-art { display: block; width: 108px; height: 81px; margin: 0 0 .9rem -.4rem; }
+  .theme h3 { font: 500 1.3125rem/1.25 var(--serif); margin: 0 0 .5rem; }
+  .theme p { font-size: 1rem; line-height: 1.6; color: var(--graphite); margin: 0 0 .7rem; }
+  .theme-link { font: 500 .875rem/1 var(--sans); }
+  .theme-art .ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-art .thin { stroke-width: 1.3; opacity: .55; }
+  .theme-art .fl, .theme-art .card { fill: var(--wash); }
+  .theme-art .ac { fill: var(--chart); }
+  .theme-art .ac2 { fill: var(--chart); fill-opacity: .18; }
+  .theme-art .acl { fill: none; stroke: var(--chart); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-art .nd { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+  .theme-art .bar { fill: var(--chart); fill-opacity: .4; }
+
+  /* chart */
+  .chart-wrap { margin: 0 0 2.25rem; }
+  .chart-wrap figcaption { font: 600 .9375rem/1.3 var(--sans); margin-bottom: .6rem; }
+  .chart-wrap figcaption span { font-weight: 400; color: var(--graphite); margin-left: .4rem; }
+  .chart-box { position: relative; }
+  .chart { display: block; width: 100%; height: auto; }
+  .chart text { font-family: var(--sans); }
+  .chart .grid { stroke: var(--rule); stroke-width: 1; }
+  .chart .axis { stroke: var(--graphite); stroke-opacity: .6; stroke-width: 1; }
+  .chart .tick { fill: var(--graphite); font-size: 11px; }
+  .chart .val { fill: var(--ink); font-size: 11px; font-weight: 600; }
+  .chart .bar { fill: var(--chart); }
+  .chart .hit { fill: transparent; cursor: pointer; }
+  .chart .hit:hover { fill: var(--chart); fill-opacity: .08; }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font: 500 .8125rem/1 var(--sans);
+         padding: .4rem .6rem; border-radius: 4px; transform: translate(-50%, -125%); white-space: nowrap; }
+  .chart-table summary { font: 400 .8125rem/1 var(--sans); color: var(--graphite); cursor: pointer; margin-top: .6rem; }
+  .chart-table table { border-collapse: collapse; font: 400 .875rem/1.5 var(--sans); margin: .6rem 0; }
+  .chart-table td, .chart-table th { padding: .1rem 1.5rem .1rem 0; text-align: left; }
+
+  /* publication search + list; years hang in the margin column */
+  .pub-tools { display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap; margin-bottom: .75rem; }
+  .pub-tools input { flex: 1 1 18rem; font: 400 1rem/1.4 var(--sans); color: var(--ink); background: transparent;
+                     border: 0; border-bottom: 1.5px solid var(--graphite); padding: .5rem 0; border-radius: 0; }
+  .pub-tools input::placeholder { color: var(--graphite); opacity: .8; }
+  .pub-tools input:focus { outline: none; border-bottom-color: var(--link); }
+  #count { font: 400 .875rem/1 var(--sans); color: var(--graphite); }
+  .body p.note { font-size: .875rem; line-height: 1.5; color: var(--graphite); }
+  .pubs-list { grid-column: 1 / -1; margin-top: 1rem; }
+  .yr { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gap); padding: 1.1rem 0 .4rem; }
+  .yr + .yr { border-top: 1px solid var(--rule); }
+  h3.year { position: sticky; top: 4.75rem; align-self: start; margin: 0; font: 400 1.5rem/1.2 var(--serif);
+            color: var(--graphite); font-variant-numeric: oldstyle-nums; text-align: right; }
+  ol.pubs { list-style: none; margin: 0; padding: 0; }
+  ol.pubs li { font-size: 1rem; line-height: 1.55; margin: 0 0 1rem; max-width: 42em; }
+  ol.pubs strong { font-weight: 600; }
+  .pub-link { font: 500 .8125rem/1 var(--sans); margin-left: .35rem; white-space: nowrap; }
+  .hidden { display: none !important; }
+
+  /* contact */
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .contact-grid p, .contact-grid address { font-style: normal; margin: 0; font-size: 1rem; line-height: 1.6; }
+  .contact-grid p.email { font-size: 1.3125rem; }
+  .elsewhere { font: 500 .9375rem/1 var(--sans); list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: 1.75rem; }
+
+  footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; font: 400 .8125rem/1 var(--sans); color: var(--graphite); }
+
+  @media (max-width: 760px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 1.25rem; }
+    .top nav a { margin-left: 1rem; font-size: .8125rem; }
+    .brand { font-size: 1rem; }
+    .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 1.25rem; }
+    .photo { width: 104px; height: 104px; order: -1; }
+    .tagline { font-size: 1.25rem; }
+    .stages span { font-size: .75rem; }
+    .stages span:first-child { transform: translateX(.5rem); }
+    .traj-lg { display: none; }
+    .traj-sm { display: block; }
+    .stages { margin-top: .45rem; }
+    .sec, .yr { grid-template-columns: minmax(0, 1fr); }
+    .sec > h2 { margin-bottom: 1.25rem; }
+    .themes, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    h3.year { position: static; text-align: left; margin-bottom: .6rem; font-size: 1.3rem; }
+    .pubs-list { grid-column: auto; }
+  }
+  @media (max-width: 420px) { .top nav a:first-child { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Jamie Hanson</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Jamie Hanson, PhD</h1>
+      <p class="role">Associate Professor of Pediatrics, Medical College of Wisconsin</p>
+      <p class="tagline">Studying how early life stress shapes the developing brain, and why it raises risk for mental health problems.</p>
+      <ul class="hero-links">
+        <li><a href="http://scholar.google.com/citations?user=--zcHSQAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="files/Hanson_CV_20261113.pdf">CV (Nov 2026)</a></li>
+        <li><a href="https://orcid.org/0000-0002-0469-8886">ORCID</a></li>
+        <li><a href="https://fcd.mcw.edu/?faculty/view/name/Jamie_Hanson_PhD/id/11436">MCW profile</a></li>
+      </ul>
+    </div>
+    <img class="photo" src="files/hanson.jpg" alt="Jamie Hanson" onerror="this.remove()">
+  </div>
+  {{HERO_ART}}
+</div>
+
+<main class="wrap">
+  <section class="sec" id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p class="lead">My research focuses on the neural circuitry children and adolescents use to learn about different aspects of their environment, how such circuits are shaped by early life stress, and why neural changes due to this stress confer risks for negative outcomes. Through this work, I have found that the risks for different forms of psychopathology associated with early life stress are conveyed by specific alterations in brain circuitry responsible for reward and socio-emotional information processing.</p>
+      <p>I am an associate professor in the Department of Pediatrics, Division of <a href="https://www.mcw.edu/departments/pediatrics/divisions/Pediatric-Psychology-and-Developmental-Medicine">Pediatric Psychology and Developmental Medicine</a>, at the Medical College of Wisconsin. I also serve as an associate editor of <em>Developmental Cognitive Neuroscience</em>.</p>
+      <p>Before joining MCW, I was an associate professor in the University of Pittsburgh's Department of Psychology and a research scientist at Pitt's Learning Research &amp; Development Center. I received my Ph.D. from the University of Wisconsin&ndash;Madison, in a degree program that integrated developmental psychology, the neuroscience of emotion, public policy, and biostatistics. I completed postdoctoral fellowships at the Center for Developmental Science at the University of North Carolina at Chapel Hill, and in the Laboratory of Neurogenetics and Center for Child and Family Policy at Duke University.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="research">
+    <h2>Research</h2>
+    <div class="body">
+      {{THEMES}}
+    </div>
+  </section>
+
+  <section class="sec" id="publications">
+    <h2>Publications</h2>
+    <div class="body">
+      {{CHART}}
+      <div class="pub-tools">
+        <input id="q" type="search" placeholder="Search by title, author, journal, or year" aria-label="Search publications">
+        <span id="count" aria-live="polite">{{N}} publications</span>
+      </div>
+      <p class="note">Electronic versions of papers are provided to ensure timely and unbiased dissemination of science to the public. Copyright resides with the respective copyright holders as stated in each article. (Thanks to Bob Spunt for this note.)</p>
+    </div>
+    <div class="pubs-list">
+{{PUBS}}
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <h2>Contact</h2>
+    <div class="body">
+      <div class="contact-grid">
+        <div>
+          <p class="email"><a href="mailto:jamhanson@mcw.edu">jamhanson@mcw.edu</a></p>
+          <p style="margin-top:.6rem">Department of Pediatrics<br>Division of Pediatric Psychology and Developmental Medicine<br>Medical College of Wisconsin</p>
+        </div>
+        <address>
+          Center for Child Development<br>
+          Children&rsquo;s Wisconsin<br>
+          1250 N 113th St, Ste 200<br>
+          Wauwatosa, WI 53226
+        </address>
+      </div>
+      <ul class="elsewhere">
+        <li><a href="https://www.linkedin.com/in/jamielarshanson/">LinkedIn</a></li>
+        <li><a href="https://x.com/JamieLarsH">X</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Jamie Hanson</div>
+</footer>
+
+<script>
+  (function () {
+    var q = document.getElementById('q'), count = document.getElementById('count');
+    var items = Array.prototype.slice.call(document.querySelectorAll('ol.pubs li'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.yr'));
+    var text = items.map(function (li) { return li.textContent.toLowerCase(); });
+    q.addEventListener('input', function () {
+      var v = q.value.toLowerCase().trim(), shown = 0;
+      var any = v.indexOf('|') !== -1, terms = (any ? v.split('|') : v.split(/\s+/)).map(function (t) { return t.trim(); }).filter(Boolean);
+      items.forEach(function (li, i) {
+        var has = function (t) { return text[i].indexOf(t) !== -1; };
+        var hit = !terms.length || (any ? terms.some(has) : terms.every(has));
+        li.classList.toggle('hidden', !hit); if (hit) shown++;
+      });
+      groups.forEach(function (g) { g.classList.toggle('hidden', !g.querySelector('li:not(.hidden)')); });
+      count.textContent = terms.length ? shown + ' of ' + items.length + ' publications' : items.length + ' publications';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-link'), function (a) {
+      a.addEventListener('click', function () { q.value = a.getAttribute('data-q'); q.dispatchEvent(new Event('input')); });
+    });
+    var box = document.querySelector('.chart-box'), tip = box && box.querySelector('.tip');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('.hit'), function (r) {
+      r.addEventListener('mouseenter', function () {
+        var b = r.getBoundingClientRect(), o = box.getBoundingClientRect();
+        tip.textContent = r.getAttribute('data-tip'); tip.hidden = false;
+        tip.style.left = (b.left - o.left + b.width / 2) + 'px'; tip.style.top = (b.top - o.top + 24) + 'px';
+      });
+      r.addEventListener('mouseleave', function () { tip.hidden = true; });
+      r.addEventListener('click', function () {
+        var h = document.getElementById('y' + r.getAttribute('data-year'));
+        if (h) { q.value = ''; q.dispatchEvent(new Event('input')); h.scrollIntoView(); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
