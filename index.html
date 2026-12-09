@@ -83,14 +83,14 @@
   .hero::before { content: ""; position: absolute; z-index: -1; pointer-events: none; top: -4rem; bottom: -3rem; left: -100vmax; right: -100vmax;
     background:
       radial-gradient(38rem 26rem at calc(50% - 22rem) 30%, color-mix(in srgb, var(--cw) calc(9% * var(--tint)), transparent), transparent 70%),
-      radial-gradient(44rem 28rem at calc(50% + 20rem) 55%, color-mix(in srgb, var(--mcw) calc(7% * var(--tint)), transparent), transparent 70%),
+      radial-gradient(44rem 28rem at calc(50% + 20rem) 55%, color-mix(in srgb, var(--mcw) calc(10% * var(--tint)), transparent), transparent 70%),
       linear-gradient(to bottom, color-mix(in srgb, var(--cw-sky) calc(14% * var(--tint)), transparent), transparent); }
   .card { background: color-mix(in srgb, var(--paper) 82%, var(--cw-sky)); border-color: color-mix(in srgb, var(--cw) 18%, var(--rule)); }
   .theme-art .fl, .theme-art .card { fill: color-mix(in srgb, var(--wash) 70%, var(--cw-sky)); }
   #contact { position: relative; }
   #contact::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; pointer-events: none;
-    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--mcw) calc(5% * var(--tint)), transparent)); }
-  footer { position: relative; background: color-mix(in srgb, var(--mcw) calc(5% * var(--tint)), transparent); border-top: 0; }
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--mcw) calc(7% * var(--tint)), transparent)); }
+  footer { position: relative; background: color-mix(in srgb, var(--mcw) calc(7% * var(--tint)), transparent); border-top: 0; }
   footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; opacity: .45;
     background: linear-gradient(to right, var(--cw), var(--mcw)); }
 
@@ -98,7 +98,9 @@
   .sec { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); column-gap: var(--gap);
          padding: 3.5rem 0; border-top: 1px solid var(--rule); }
   main > .sec:first-child { border-top: 0; padding-top: 2.5rem; }
-  .sec > h2 { font: 600 1.5rem/1.2 var(--serif); color: var(--blue-dk); margin: 0; padding-top: .15rem; }
+  .sec > h2 { font: 600 1.5rem/1.2 var(--serif); color: var(--mcw); margin: 0; padding-top: .15rem; }
+  .sec { border-top-color: color-mix(in srgb, var(--mcw) 25%, var(--rule)); }
+  .yr h3.year { color: color-mix(in srgb, var(--mcw) 55%, var(--graphite)); }
   .sec > .body { min-width: 0; }
   .body p { max-width: 36em; margin: 0 0 1.1rem; }
   .body p.lead { font-size: 1.3125rem; line-height: 1.55; }
