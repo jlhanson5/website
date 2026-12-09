@@ -76,13 +76,13 @@ ICONS = {
 
 THEMES = [
     ("brain", "Stress, resilience &amp; the developing brain",
-     "How hard experiences in childhood, such as poverty, maltreatment, or neglect, relate to development of the hippocampus, amygdala, prefrontal cortex, and white matter, and what supports healthy development.",
+     "How poverty, maltreatment, and neglect relate to growth of the hippocampus, amygdala, prefrontal cortex, and white matter, and what helps kids grow up healthy.",
      "stress|adversity|maltreatment|neglect|resilien"),
     ("reward", "Emotion, reward &amp; wellbeing",
-     "How children learn from rewards and manage emotions, how experience shapes the circuits behind both, and how these skills support mental health.",
+     "How kids learn from rewards and handle emotions, how stress and support shape the brain circuits behind both, and what that means for mental health.",
      "reward|emotion|affect|depress|anxi"),
     ("family", "Wealth, income &amp; families",
-     "How family income, wealth, debt, and housing relate to children&rsquo;s brains and wellbeing, and which policies might help families thrive.",
+     "How money, debt, and housing relate to kids&rsquo; brains and wellbeing, and which policies might help families.",
      "wealth|income|economic|poverty|housing|debt"),
     ("methods", "Brain age &amp; reproducible neuroimaging",
      "Testing the reliability of brain age algorithms, MRI quality, and segmentation tools, and using preregistered and multiverse designs.",
