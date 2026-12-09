@@ -228,8 +228,8 @@
   "text": "Hanson JL, Knodt AR, Brigidi BD, & Hariri AR. (2017). Heightened connectivity between the ventral striatum and medial prefrontal cortex as a biomarker for stress-related psychopathology: Understanding interactive effects of early and more recent stress. Psychological Medicine, doi: 10.1017/S0033291717003348"
  },
  {
-  "href": "http://onlinelibrary.wiley.com/doi/10.1111/desc.12596/epdf",
-  "text": "Harms MB, Shannon-Bowen K, Hanson JL, & Pollak SD. (2017). Atypical Instrumental Learning and Brain Activity in Physically Abused Adolescents. Developmental Science, doi: 10.1111/desc.12596."
+  "href": "https://doi.org/10.1111/desc.12596",
+  "text": "Harms, M. B., Shannon Bowen, K. E., Hanson, J. L., & Pollak, S. D. (2017). Instrumental learning and cognitive flexibility processes are impaired in children exposed to early life stress. Developmental Science, 21(4), e12596."
  },
  {
   "href": "http://online.liebertpub.com/doi/pdf/10.1089/brain.2016.0481",
@@ -310,5 +310,33 @@
  {
   "href": "http://jamiehanson.org/files/2009_Eatough_Psychoneuroendocrinology.pdf",
   "text": "Eatough EM, Shirtcliff EA, Hanson JL & Pollak SD. (2009). Hormonal reactivity to MRI scanning in adolescents. Psychoneuroendocrinology, 34(8), 1242-1246."
+ },
+ {
+  "href": "https://doi.org/10.3389/fpsyt.2021.744690",
+  "text": "Hanson, J. L., Williams, A. V., Bangasser, D. A., & Peña, C. J. (2021). Impact of early life stress on reward circuit function and regulation. Frontiers in Psychiatry, 12, 744690."
+ },
+ {
+  "href": "https://doi.org/10.3389/fnhum.2021.624705",
+  "text": "Hanson, J. L., & Nacewicz, B. M. (2021). Amygdala allostasis and early life adversity: Considering excitotoxicity and inescapability in the sequelae of stress. Frontiers in Human Neuroscience, 15, 624705."
+ },
+ {
+  "href": "https://doi.org/10.1371/journal.pone.0310972",
+  "text": "Wang, S.-H., & Hanson, J. L. (2024). Childhood socioeconomic position relates to adult decision-making: Evidence from a large cross-cultural investigation. PLoS ONE, 19(11), e0310972."
+ },
+ {
+  "href": "https://doi.org/10.7554/eLife.97150",
+  "text": "Weng, Y., Kruschwitz, J., Rueda-Delgado, L. M., Ruddy, K. L., Boyle, R. T., ... Hanson, J. L., ... (2024). A robust brain network for sustained attention from adolescence to adulthood that predicts later substance use. eLife."
+ },
+ {
+  "href": "https://doi.org/10.1016/j.neubiorev.2023.105450",
+  "text": "Schiller, D., Yu, A. N. C., Alia-Klein, N., Becker, S., Cromwell, H. C., ... Hanson, J. L., ... (2023). The Human Affectome. Neuroscience & Biobehavioral Reviews, 105450."
+ },
+ {
+  "href": "https://doi.org/10.1080/01621459.2022.2115916",
+  "text": "Chung, M. K., Hanson, J. L., Davidson, R. J., & Pollak, S. D. (2023). Discussion of “LESA: Longitudinal elastic shape analysis of brain subcortical structures.” Journal of the American Statistical Association, 118(541), 20-21."
+ },
+ {
+  "href": "https://doi.org/10.1109/TMI.2015.2416271",
+  "text": "Chung, M. K., Hanson, J. L., Ye, J., Davidson, R. J., & Pollak, S. D. (2015). Persistent homology in sparse regression and its application to brain morphometry. IEEE Transactions on Medical Imaging, 34(9), 1928-1939."
  }
 ]
