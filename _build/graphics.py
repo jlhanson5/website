@@ -162,15 +162,23 @@ def _brain_behind(svg, w, h, hfrac, cx, cy):
          f'<path class="bf" d="{b["outline"]}"/>'
          '<g class="bs">' + "".join(f'<path d="{d}"/>' for d in b["sulci"]) + "</g>"
          f'<path class="bo" d="{b["outline"]}"/></g>')
+    # mask hides the curves inside the brain, so each line stops where it meets the outline
+    mid = f"stop-{w}"
+    mask = (f'<defs><mask id="{mid}" maskUnits="userSpaceOnUse" x="-50" y="-50" width="{w + 100}" height="{h + 100}">'
+            f'<rect x="-50" y="-50" width="{w + 100}" height="{h + 100}" fill="#fff"/>'
+            f'<path transform="translate({x:.1f} {y:.1f}) scale({s:.4f})" d="{b["outline"]}" fill="#000"/>'
+            # any line that passes above or below the brain also ends at the brain's midline
+            f'<rect x="{w * cx:.1f}" y="-50" width="{w}" height="{h + 100}" fill="#000"/></mask></defs>')
+    svg = svg.replace('<path class="tr', f'<path mask="url(#{mid})" class="tr')
     i = svg.index(">") + 1
-    return svg[:i] + g + svg[i:]
+    return svg[:i] + mask + g + svg[i:]
 
 
 def trajectory_figure():
     lg, stages = _traj_svg(1200, 270, 14, 11, "traj-lg", 26)
     sm, _ = _traj_svg(600, 300, 10, 11, "traj-sm", 2, 0.8)
     lg = _brain_behind(lg, 1200, 270, 1.15, .86, .42)   # brain sits at the adolescence end
-    sm = _brain_behind(sm, 600, 300, .75, .76, .38)
+    sm = _brain_behind(sm, 600, 300, .95, .74, .42)
     labels = "".join(f'<span style="left:{t * 100:.0f}%">{lab}</span>' for t, lab in stages)
     return f'<div class="traj-wrap">{lg}{sm}<div class="stages">{labels}</div></div>'
 
