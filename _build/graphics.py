@@ -1,4 +1,4 @@
-"""SVG artwork for the site: hero network banner, theme illustrations, pubs-per-year chart."""
+"""SVG artwork for the site: hero network banner, theme illustrations, trajectory figure."""
 import math, random
 
 
@@ -75,15 +75,15 @@ ICONS = {
 }
 
 THEMES = [
-    ("brain", "Early adversity &amp; the developing brain",
-     "How poverty, maltreatment, and neglect shape the hippocampus, amygdala, prefrontal cortex, and white matter from infancy through adolescence.",
-     "adversity"),
-    ("reward", "Reward &amp; socio-emotional circuits",
-     "How stress alters the ventral striatum and related circuits for reward and social learning, and how those changes relate to depression, anxiety, and behavior problems.",
-     "reward"),
-    ("family", "Family economics &amp; child mental health",
-     "How family income, wealth, debt, and housing instability relate to children&rsquo;s development and mental health, with an eye toward policy.",
-     "wealth|income|economic|poverty|housing"),
+    ("brain", "Stress &amp; the developing brain",
+     "How stress in childhood, including poverty, maltreatment, and neglect, shapes the hippocampus, amygdala, prefrontal cortex, and white matter from infancy through adolescence.",
+     "stress|adversity|maltreatment|neglect"),
+    ("reward", "Emotion, reward &amp; mental health",
+     "How children learn from rewards and regulate emotions, how stress alters the circuits behind both, and what that means for depression, anxiety, and behavior problems.",
+     "reward|emotion|affect|depress|anxi"),
+    ("family", "Wealth, income &amp; families",
+     "How family income, wealth, debt, and housing relate to children&rsquo;s brains and mental health, with an eye toward policy.",
+     "wealth|income|economic|poverty|housing|debt"),
     ("methods", "Brain age &amp; reproducible neuroimaging",
      "Testing the reliability of brain age algorithms, MRI quality, and segmentation tools, and using preregistered and multiverse designs.",
      "brain age|reliability|quality"),
@@ -91,54 +91,17 @@ THEMES = [
 
 
 def themes_html():
-    cards = []
+    rows = []
     for key, title, body, query in THEMES:
-        cards.append(
-            f'<article class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">{ICONS[key]}</svg>'
-            f'<h3>{title}</h3><p>{body}</p>'
-            f'<a class="theme-link" href="#publications" data-q="{query}">Show these papers</a></article>')
-    return '<div class="themes">' + "".join(cards) + "</div>"
+        rows.append(
+            f'<li class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">{ICONS[key]}</svg>'
+            f'<div><h3>{title}</h3><p>{body}</p>'
+            f'<a class="theme-link" href="#publications" data-q="{query}">Show these papers</a></div></li>')
+    return '<ul class="themes">' + "".join(rows) + "</ul>"
 
 
-def pubs_chart(counts):
-    """counts: dict year->n. Single-series bar chart, inline SVG, hover tooltips, table fallback."""
-    years = list(range(min(counts), max(counts) + 1))
-    vals = [counts.get(y, 0) for y in years]
-    W, H, L, R, T, B = 760, 230, 34, 8, 18, 28
-    pw, ph = W - L - R, H - T - B
-    top = max(4, math.ceil(max(vals) / 4) * 4)
-    step = pw / len(years)
-    bw = step - 2  # 2px surface gap between adjacent bars
-    out = [f'<svg class="chart" viewBox="0 0 {W} {H}" role="img" aria-label="Bar chart of publications per year, {years[0]} to {years[-1]}">']
-    for k in range(0, top + 1, top // 4):
-        y = T + ph - ph * k / top
-        out.append(f'<line class="grid" x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}"/>'
-                   f'<text class="tick" x="{L - 6}" y="{y + 4:.1f}" text-anchor="end">{k}</text>')
-    peak = max(vals)
-    for i, (yr, v) in enumerate(zip(years, vals)):
-        x = L + i * step + 1
-        hgt = ph * v / top
-        y0 = T + ph
-        r = min(4, bw / 2, hgt)
-        if v:
-            # rounded data-end on top, square on baseline
-            d = (f"M{x:.1f},{y0} V{y0 - hgt + r:.1f} Q{x:.1f},{y0 - hgt:.1f} {x + r:.1f},{y0 - hgt:.1f} "
-                 f"H{x + bw - r:.1f} Q{x + bw:.1f},{y0 - hgt:.1f} {x + bw:.1f},{y0 - hgt + r:.1f} V{y0} Z")
-            out.append(f'<path class="bar" d="{d}"/>')
-        label = f"{yr}: {v} paper{'s' if v != 1 else ''}"
-        out.append(f'<rect class="hit" x="{x - 1:.1f}" y="{T}" width="{step:.1f}" height="{ph + B}" data-tip="{label}" data-year="{yr}"><title>{label}</title></rect>')
-        if v == peak or yr == years[-1]:
-            out.append(f'<text class="val" x="{x + bw / 2:.1f}" y="{y0 - hgt - 6:.1f}" text-anchor="middle">{v}</text>')
-        if yr % 2 == 0 or yr == years[-1]:
-            out.append(f'<text class="tick" x="{x + bw / 2:.1f}" y="{H - 8}" text-anchor="middle">{yr}</text>')
-    out.append(f'<line class="axis" x1="{L}" x2="{W - R}" y1="{T + ph}" y2="{T + ph}"/></svg>')
-    rows = "".join(f"<tr><td>{y}</td><td>{v}</td></tr>" for y, v in zip(reversed(years), reversed(vals)))
-    return (f'<figure class="chart-wrap"><figcaption>Papers per year <span>Select a bar to jump to that year.</span></figcaption>'
-            f'<div class="chart-box">{"".join(out)}<div class="tip" hidden></div></div>'
-            f'<details class="chart-table"><summary>Show as table</summary><table><thead><tr><th>Year</th><th>Papers</th></tr></thead><tbody>{rows}</tbody></table></details></figure>')
-
-
-VIRIDIS = ["#440154", "#472d7b", "#3b528b", "#2c728e", "#21918c", "#28ae80", "#5ec962", "#addc30"]
+# MCW blue to Children's Wisconsin teal (ForWARD Lab palette)
+RAMP = ["#a9d0ee", "#7eb8e0", "#3d95d6", "#0074c8", "#00808f", "#007065", "#00544c"]
 
 
 def _lerp_hex(stops, t):
@@ -179,7 +142,7 @@ def _traj_svg(w, h, n, seed, extra, foot, sw_scale=1.0):
             rise = mix * early + (1 - mix) * spurt
             y = y0 - (y0 - end) * rise + dip * math.exp(-((t - dc) / 0.11) ** 2)
             pts.append(f"{x0 + t * (x1 - x0):.1f},{y:.1f}")
-        col = _lerp_hex(VIRIDIS, u)
+        col = _lerp_hex(RAMP, u)
         sw = round((3 if i in bend_ids else (2 if i % 2 == 0 else 1.4)) * sw_scale, 2)
         cls = "tr bend" if i in bend_ids else "tr"
         out.append(f'<path class="{cls}" pathLength="1" style="--c:{col};--d:{i * 60}ms;stroke-width:{sw}" d="M{" L".join(pts)}"/>')

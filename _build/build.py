@@ -43,13 +43,8 @@ for y, items in groups:
         out.append(f"  <li>{body}</li>")
     out.append("</ol></div>")
 
-counts = {}
-for p in pubs:
-    counts[year(p["text"])] = counts.get(year(p["text"]), 0) + 1
-
 page = open(os.path.join(here, "template.html"), encoding="utf-8").read()
-for k, v in {"{{HERO_ART}}": graphics.trajectory_figure(), "{{THEMES}}": graphics.themes_html(),
-             "{{CHART}}": graphics.pubs_chart(counts), "{{PUBS}}": "\n".join(out), "{{N}}": str(len(pubs))}.items():
+for k, v in {"{{HERO_ART}}": graphics.trajectory_figure(), "{{THEMES}}": graphics.themes_html(), "{{PUBS}}": "\n".join(out), "{{N}}": str(len(pubs))}.items():
     page = page.replace(k, v)
 assert "{{" not in page
 open(sys.argv[1], "w", encoding="utf-8").write(page)
