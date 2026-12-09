@@ -157,22 +157,3 @@ def trajectory_figure():
     labels = "".join(f'<span style="left:{t * 100:.0f}%">{lab}</span>' for t, lab in stages)
     return f'<div class="traj-wrap">{lg}{sm}<div class="stages">{labels}</div></div>'
 
-
-def brain_art():
-    """Lab brain (MNI152-derived lateral outline with trajectory fan, from forwardlab-mke.com),
-    recolored for a light background via CSS classes."""
-    import os, re
-    svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab-brain.svg"), encoding="utf-8").read()
-    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
-    svg = re.sub(r'<rect width="800" height="600"[^>]*/>', "", svg)
-    svg = re.sub(r'<linearGradient id="base".*?</linearGradient>', "", svg, flags=re.S)
-    svg = svg.replace('viewBox="0 0 800 600" width="800" height="600"',
-                      'class="brain" viewBox="168 100 466 404" aria-hidden="true"')
-    svg = svg.replace('id="brainClip"', 'id="hbClip"').replace("url(#brainClip)", "url(#hbClip)")
-    svg = svg.replace('fill="#0b7cc9"/>', 'class="b-fill"/>', 1)
-    svg = svg.replace('stroke="#7eb8e0"', 'class="b-fan a"').replace('stroke="#c1ddf4"', 'class="b-fan b"')
-    svg = svg.replace('<g fill="#005a9c" opacity="0.35">', '<g class="b-sulci">')
-    svg = svg.replace('fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round"', 'class="b-line"')
-    svg = svg.replace('xmlns="http://www.w3.org/2000/svg" ', "")
-    assert "#fff" not in svg and "#0074c8" not in svg, "unexpected colors left in lab-brain.svg"
-    return svg.strip()

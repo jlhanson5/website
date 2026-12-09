@@ -38,17 +38,14 @@
   .top nav a { font: 600 .875rem/1 var(--sans); color: var(--graphite); text-decoration: none; margin-left: 1.6rem; }
   .top nav a:hover { color: var(--ink); }
 
-  /* hero */
-  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding-top: 4rem; }
-  .hero > * { position: relative; z-index: 1; }
-  .hero > .brain { position: absolute; z-index: 0; right: -1.5rem; top: 2.25rem; width: min(450px, 50vw); height: auto; }
-  .brain g[clip-path] { opacity: .6; }
-  .brain .b-fill { fill: var(--blue); fill-opacity: .06; }
-  .brain .b-sulci { fill: var(--blue); opacity: .16; }
-  .brain .b-fan { stroke: var(--teal); }
-  .brain .b-fan.a { stroke: var(--blue); }
-  .brain .b-line { fill: none; stroke: var(--blue); stroke-opacity: .45; stroke-width: 4; stroke-linejoin: round; }
-  .hero h1 { font: 600 clamp(2.75rem, 6.5vw, 4.5rem)/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
+  /* hero: profile card on the left, name and growth curves on the right */
+  .hero { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 3.5rem; align-items: start; padding-top: 4rem; }
+  .card { border: 1px solid var(--rule); border-radius: 14px; padding: 1.25rem; background: var(--wash); }
+  .photo { display: block; width: 100%; height: 270px; object-fit: cover; object-position: 50% 28%; border-radius: 10px; }
+  .card .affil { flex-direction: column; align-items: flex-start; }
+  .card .affil li { background: var(--paper); }
+  .card .hero-links { flex-direction: column; gap: .7rem; margin-top: 1.1rem; }
+  .intro h1 { font: 600 clamp(2.75rem, 5.5vw, 4.25rem)/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
   .affil { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .affil li { font: 600 .875rem/1 var(--sans); padding: .5rem .85rem; border-radius: 999px; background: var(--wash);
               display: inline-flex; align-items: center; gap: .5rem; }
@@ -57,8 +54,6 @@
   .role { font: 400 1.0625rem/1.5 var(--sans); color: var(--graphite); margin: 1.1rem 0 0; }
   .tagline { font: italic 400 1.5rem/1.4 var(--serif); margin: 1.6rem 0 0; max-width: 30em; }
   .hero-links { font: 600 .9375rem/1 var(--sans); margin: 1.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
-  .photo { display: block; width: 224px; height: 272px; border-radius: 18px; object-fit: cover; object-position: 50% 30%; margin-right: 3.5rem; box-shadow: 0 1px 2px rgba(16,40,38,.08), 0 10px 28px rgba(16,40,38,.12); }
-
   .traj-wrap { position: relative; margin: 2.75rem 0 0; }
   .traj { display: block; width: 100%; height: auto; overflow: visible; }
   .traj-sm { display: none; }
@@ -135,9 +130,10 @@
     .wrap { padding: 0 1.25rem; }
     .top nav a { margin-left: 1rem; font-size: .8125rem; }
     .brand { font-size: 1rem; }
-    .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 1.25rem; }
-    .photo { width: 150px; height: 182px; order: -1; margin: 0; border-radius: 14px; }
-    .hero > .brain { width: 290px; right: -4.5rem; top: 1.25rem; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.5rem; }
+    .card { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+    .photo { height: 135px; grid-row: span 2; }
+    .card .affil { margin-top: 0; }
     .tagline { font-size: 1.25rem; }
     .stages span { font-size: .75rem; }
     .stages span:first-child { transform: translateX(.5rem); }
@@ -171,22 +167,23 @@
 
 <div class="wrap">
   <div class="hero">
-    <div>
-      <h1>Jamie Hanson, PhD</h1>
-      <p class="role">Associate Professor of Pediatrics &middot; Director, <a href="https://forwardlab-mke.com/">ForWARD Lab</a></p>
+    <aside class="card" aria-label="Profile">
+      <img class="photo" src="files/hanson.webp" width="600" height="600" alt="Jamie Hanson, smiling, wearing clear-framed glasses and a navy blazer">
       <ul class="affil" aria-label="Affiliations"><li>Medical College of Wisconsin</li><li class="cw">Children&rsquo;s Wisconsin</li></ul>
-      <p class="tagline">Studying how early life stress shapes the developing brain, and why it raises risk for mental health problems.</p>
       <ul class="hero-links">
         <li><a href="http://scholar.google.com/citations?user=--zcHSQAAAAJ&amp;hl=en">Google Scholar</a></li>
         <li><a href="files/Hanson_CV_20261113.pdf">CV (Nov 2026)</a></li>
         <li><a href="https://orcid.org/0000-0002-0469-8886">ORCID</a></li>
         <li><a href="https://fcd.mcw.edu/?faculty/view/name/Jamie_Hanson_PhD/id/11436">MCW profile</a></li>
       </ul>
+    </aside>
+    <div class="intro">
+      <h1>Jamie Hanson, PhD</h1>
+      <p class="role">Associate Professor of Pediatrics &middot; Director, <a href="https://forwardlab-mke.com/">ForWARD Lab</a></p>
+      <p class="tagline">Studying how early life stress shapes the developing brain, and why it raises risk for mental health problems.</p>
+      {{HERO_ART}}
     </div>
-    {{BRAIN}}
-    <img class="photo" src="files/hanson.webp" width="600" height="600" alt="Jamie Hanson, smiling, wearing clear-framed glasses and a navy blazer">
   </div>
-  {{HERO_ART}}
 </div>
 
 <main class="wrap">
