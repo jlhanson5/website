@@ -8,13 +8,13 @@
 <style>
   :root {
     --bg: #fbfaf8; --fg: #1f2328; --muted: #5d636b; --rule: #e4e1dc;
-    --accent: #1f5f8b; --accent-soft: #e8f0f6; --card: #ffffff;
+    --accent: #1f5f8b; --accent-soft: #e8f0f6; --card: #ffffff; --art: #33506a; --chart: #257de0;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #15171a; --fg: #e6e6e3; --muted: #a0a5ab; --rule: #2c3036;
-            --accent: #7fb3d9; --accent-soft: #1d2a35; --card: #1b1e22; }
+            --accent: #7fb3d9; --accent-soft: #1d2a35; --card: #1b1e22; --art: #b9c7d4; --chart: #338ced; }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
@@ -29,7 +29,53 @@
   nav a { margin-left: 1.25rem; color: var(--muted); text-decoration: none; font-size: .95rem; }
   nav a:hover { color: var(--accent); }
 
-  .hero { padding: 3.5rem 0 1.5rem; }
+  .hero-band { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule);
+               background: linear-gradient(180deg, var(--accent-soft), var(--bg) 85%); }
+  .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero-art .e { fill: none; stroke: var(--accent); stroke-opacity: .2; stroke-width: 1; }
+  .hero-art .e.hot { stroke-opacity: .5; stroke-width: 1.5; }
+  .hero-art .n { fill: var(--accent); fill-opacity: .4; }
+  .hero-art .hub { fill: var(--accent); }
+  .hero-art .halo { fill: var(--accent); fill-opacity: .13; }
+  .hero { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; padding-top: 3.75rem; padding-bottom: 3rem; }
+  .photo { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 4px solid var(--card);
+           box-shadow: 0 8px 28px rgba(20, 40, 60, .18); }
+  .tagline { font-family: var(--serif); font-size: 1.15rem; margin: 1rem 0 0; max-width: 34rem; }
+
+  .themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .theme { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--rule); border-radius: 12px;
+           padding: 1rem 1rem .9rem; transition: transform .15s, box-shadow .15s, border-color .15s; }
+  .theme:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 20px rgba(20, 40, 60, .08); }
+  .theme-art { width: 100%; height: 104px; background: var(--accent-soft); border-radius: 8px; padding: .5rem; margin-bottom: .85rem; }
+  .theme h3 { font-family: var(--serif); font-size: 1.07rem; line-height: 1.3; margin: 0 0 .4rem; font-weight: 600; }
+  .theme p { font-size: .9rem; color: var(--muted); margin: 0 0 .8rem; flex: 1; }
+  .theme-link { font-size: .85rem; font-weight: 500; text-decoration: none; }
+  .theme-art .ln { fill: none; stroke: var(--art); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-art .thin { stroke-width: 1.4; opacity: .7; }
+  .theme-art .fl, .theme-art .card { fill: var(--card); }
+  .theme-art .ac { fill: var(--accent); }
+  .theme-art .ac2 { fill: var(--accent); fill-opacity: .2; }
+  .theme-art .acl { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-art .nd { fill: var(--card); stroke: var(--art); stroke-width: 1.8; }
+  .theme-art .bar { fill: var(--accent); fill-opacity: .4; }
+
+  .chart-wrap { margin: .5rem 0 1.25rem; padding: 1rem 1rem .6rem; background: var(--card); border: 1px solid var(--rule); border-radius: 12px; }
+  .chart-wrap figcaption { font-weight: 600; font-size: .95rem; margin-bottom: .4rem; }
+  .chart-wrap figcaption span { font-weight: 400; color: var(--muted); font-size: .85rem; }
+  .chart-box { position: relative; }
+  .chart { display: block; width: 100%; height: auto; }
+  .chart .grid { stroke: var(--rule); stroke-width: 1; }
+  .chart .axis { stroke: var(--muted); stroke-opacity: .5; stroke-width: 1; }
+  .chart .tick { fill: var(--muted); font-size: 11px; }
+  .chart .val { fill: var(--fg); font-size: 11px; font-weight: 600; }
+  .chart .bar { fill: var(--chart); }
+  .chart .hit { fill: transparent; cursor: pointer; }
+  .chart .hit:hover { fill: var(--chart); fill-opacity: .08; }
+  .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: .8rem; padding: .25rem .55rem;
+         border-radius: 6px; transform: translate(-50%, -125%); white-space: nowrap; }
+  .chart-table summary { font-size: .8rem; color: var(--muted); cursor: pointer; margin-top: .25rem; }
+  .chart-table table { border-collapse: collapse; font-size: .85rem; margin: .5rem 0; }
+  .chart-table td, .chart-table th { padding: .15rem 1.25rem .15rem 0; text-align: left; }
   .hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; margin: 0 0 .4rem; font-weight: 600; }
   .hero .role { color: var(--muted); margin: 0; font-size: 1.05rem; }
   .links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; padding: 0; list-style: none; }
@@ -38,6 +84,7 @@
   .links a:hover { border-color: var(--accent); background: var(--accent-soft); }
 
   section { padding: 2rem 0; border-top: 1px solid var(--rule); }
+  main > section:first-child { border-top: 0; }
   h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; margin: 0 0 1rem; }
   .lead { font-size: 1.1rem; }
 
@@ -64,7 +111,8 @@
     body { font-size: 16px; }
     nav a { margin-left: .8rem; font-size: .9rem; }
     .brand { font-size: 1rem; }
-    .hero { padding-top: 2.25rem; }
+    .hero { grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2.25rem; padding-bottom: 2rem; }
+    .photo { width: 112px; height: 112px; order: -1; }
   }
 </style>
 </head>
@@ -75,24 +123,32 @@
     <a class="brand" href="#">Jamie Hanson</a>
     <nav aria-label="Main">
       <a href="#about">About</a>
+      <a href="#research">Research</a>
       <a href="#publications">Publications</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="hero">
-    <h1>Jamie Hanson, PhD</h1>
-    <p class="role">Associate Professor, Department of Pediatrics<br>Medical College of Wisconsin</p>
-    <ul class="links">
-      <li><a href="http://scholar.google.com/citations?user=--zcHSQAAAAJ&amp;hl=en">Google Scholar</a></li>
-      <li><a href="files/Hanson_CV_20261113.pdf">CV (Nov 2026)</a></li>
-      <li><a href="https://orcid.org/0000-0002-0469-8886">ORCID</a></li>
-      <li><a href="https://fcd.mcw.edu/?faculty/view/name/Jamie_Hanson_PhD/id/11436">MCW Profile</a></li>
-    </ul>
+<div class="hero-band">
+  <svg class="hero-art" viewBox="0 0 1200 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="m"><rect width="1200" height="420" fill="url(#fade)"/></mask></defs><g mask="url(#m)"><path class="e" d="M70,213 Q89,178 122,155"/><path class="e" d="M70,213 Q66,158 87,106"/><path class="e" d="M70,213 Q86,158 126,116"/><path class="e" d="M520,38 Q486,78 438,98"/><path class="e" d="M520,38 Q565,50 600,81"/><path class="e" d="M520,38 Q540,52 551,73"/><path class="e" d="M509,341 Q518,266 559,204"/><path class="e" d="M509,341 Q434,344 366,314"/><path class="e" d="M509,341 Q545,355 570,384"/><path class="e" d="M173,57 Q214,57 251,75"/><path class="e" d="M173,57 Q112,47 63,10"/><path class="e" d="M173,57 Q136,92 87,106"/><path class="e" d="M173,57 Q157,92 126,116"/><path class="e" d="M979,82 Q1008,54 1046,42"/><path class="e" d="M979,82 Q970,117 947,143"/><path class="e" d="M979,82 Q966,65 962,43"/><path class="e" d="M767,159 Q794,164 816,181"/><path class="e hot" d="M767,159 Q739,183 703,191"/><path class="e hot" d="M767,159 Q767,93 797,34"/><path class="e" d="M767,159 Q764,189 749,215"/><path class="e" d="M816,181 Q787,206 749,215"/><path class="e" d="M816,181 Q854,198 880,230"/><path class="e" d="M703,191 Q714,215 713,242"/><path class="e" d="M703,191 Q679,170 668,140"/><path class="e" d="M703,191 Q729,198 749,215"/><path class="e" d="M953,290 Q953,327 936,360"/><path class="e" d="M953,290 Q932,260 926,223"/><path class="e" d="M953,290 Q976,286 999,293"/><path class="e" d="M953,290 Q925,288 901,273"/><path class="e" d="M182,206 Q146,188 122,155"/><path class="e" d="M182,206 Q143,168 126,116"/><path class="e" d="M182,206 Q213,202 241,212"/><path class="e" d="M802,316 Q826,351 831,393"/><path class="e" d="M802,316 Q758,356 700,372"/><path class="e" d="M802,316 Q771,294 753,260"/><path class="e" d="M802,316 Q812,295 831,280"/><path class="e" d="M1051,135 Q1037,89 1046,42"/><path class="e" d="M1051,135 Q1091,151 1120,184"/><path class="e" d="M1051,135 Q1073,139 1092,152"/><path class="e" d="M1051,135 Q1022,167 983,183"/><path class="e" d="M713,242 Q700,288 667,324"/><path class="e" d="M713,242 Q728,224 749,215"/><path class="e" d="M713,242 Q705,269 685,290"/><path class="e" d="M713,242 Q736,246 753,260"/><path class="e" d="M1008,388 Q969,382 936,360"/><path class="e" d="M1008,388 Q1039,358 1080,346"/><path class="e" d="M1008,388 Q1030,382 1052,387"/><path class="e" d="M797,34 Q830,18 867,18"/><path class="e" d="M797,34 Q843,54 875,92"/><path class="e" d="M1046,42 Q1004,53 962,43"/><path class="e" d="M315,12 Q290,51 251,75"/><path class="e" d="M315,12 Q306,36 286,54"/><path class="e" d="M315,12 Q338,56 338,107"/><path class="e" d="M936,360 Q887,389 831,393"/><path class="e" d="M936,360 Q959,319 999,293"/><path class="e" d="M471,170 Q519,176 559,204"/><path class="e" d="M471,170 Q446,138 438,98"/><path class="e" d="M471,170 Q419,173 371,153"/><path class="e hot" d="M251,75 Q266,60 286,54"/><path class="e" d="M63,10 Q87,55 87,106"/><path class="e" d="M63,10 Q54,65 22,110"/><path class="e" d="M122,155 Q99,135 87,106"/><path class="e" d="M122,155 Q119,135 126,116"/><path class="e" d="M1049,256 Q1076,297 1080,346"/><path class="e" d="M1049,256 Q1098,267 1136,300"/><path class="e" d="M1049,256 Q1028,280 999,293"/><path class="e" d="M303,149 Q315,124 338,107"/><path class="e" d="M303,149 Q338,143 371,153"/><path class="e" d="M303,149 Q279,188 241,212"/><path class="e" d="M303,149 Q345,186 365,237"/><path class="e" d="M559,204 Q584,170 621,152"/><path class="e" d="M559,204 Q606,159 668,140"/><path class="e hot" d="M1141,221 Q1147,192 1166,168"/><path class="e hot" d="M1141,221 Q1165,243 1176,273"/><path class="e" d="M1141,221 Q1126,205 1120,184"/><path class="e" d="M652,21 Q660,41 658,62"/><path class="e" d="M652,21 Q633,57 600,81"/><path class="e" d="M652,21 Q608,59 551,73"/><path class="e" d="M1174,355 Q1155,386 1124,405"/><path class="e" d="M1174,355 Q1149,332 1136,300"/><path class="e" d="M1174,355 Q1165,314 1176,273"/><path class="e" d="M926,223 Q927,181 947,143"/><path class="e" d="M926,223 Q904,232 880,230"/><path class="e" d="M926,223 Q950,196 983,183"/><path class="e" d="M926,223 Q919,251 901,273"/><path class="e" d="M621,152 Q643,141 668,140"/><path class="e" d="M621,152 Q602,119 600,81"/><path class="e" d="M621,152 Q577,121 551,73"/><path class="e" d="M831,393 Q817,336 831,280"/><path class="e" d="M1124,405 Q1095,381 1080,346"/><path class="e" d="M1124,405 Q1086,405 1052,387"/><path class="e" d="M438,98 Q389,114 338,107"/><path class="e" d="M438,98 Q411,133 371,153"/><path class="e" d="M1080,346 Q1103,316 1136,300"/><path class="e" d="M1080,346 Q1071,370 1052,387"/><path class="e" d="M947,143 Q970,159 983,183"/><path class="e" d="M947,143 Q905,126 875,92"/><path class="e" d="M1166,168 Q1145,181 1120,184"/><path class="e" d="M1166,168 Q1127,169 1092,152"/><path class="e" d="M1166,168 Q1162,117 1182,70"/><path class="e hot" d="M1136,300 Q1153,282 1176,273"/><path class="e" d="M658,62 Q672,100 668,140"/><path class="e" d="M658,62 Q632,79 600,81"/><path class="e" d="M1120,184 Q1102,171 1092,152"/><path class="e" d="M1120,184 Q1137,119 1182,70"/><path class="e" d="M1092,152 Q1127,100 1182,70"/><path class="e" d="M700,372 Q678,352 667,324"/><path class="e" d="M700,372 Q683,333 685,290"/><path class="e" d="M700,372 Q636,393 570,384"/><path class="e" d="M667,324 Q672,305 685,290"/><path class="e" d="M667,324 Q625,365 570,384"/><path class="e" d="M87,106 Q108,107 126,116"/><path class="e" d="M87,106 Q55,116 22,110"/><path class="e" d="M264,391 Q305,340 366,314"/><path class="e" d="M867,18 Q917,19 962,43"/><path class="e" d="M867,18 Q880,54 875,92"/><path class="e" d="M749,215 Q756,237 753,260"/><path class="e" d="M126,116 Q73,126 22,110"/><path class="e" d="M685,290 Q715,267 753,260"/><path class="e" d="M286,54 Q319,74 338,107"/><path class="e" d="M366,314 Q356,276 365,237"/><path class="e" d="M600,81 Q575,83 551,73"/><path class="e" d="M880,230 Q895,249 901,273"/><path class="e" d="M880,230 Q861,261 831,280"/><path class="e" d="M338,107 Q360,126 371,153"/><path class="e" d="M371,153 Q379,196 365,237"/><path class="e" d="M241,212 Q306,210 365,237"/><path class="e" d="M901,273 Q867,285 831,280"/><circle class="n" cx="70" cy="213" r="3.4"/><circle class="n" cx="520" cy="38" r="2.2"/><circle class="n" cx="509" cy="341" r="2.2"/><circle class="n" cx="173" cy="57" r="3.4"/><circle class="n" cx="979" cy="82" r="3.4"/><circle class="halo" cx="767" cy="159" r="11"/><circle class="hub" cx="767" cy="159" r="4.5"/><circle class="n" cx="816" cy="181" r="2.8"/><circle class="n" cx="703" cy="191" r="2.8"/><circle class="n" cx="953" cy="290" r="2.2"/><circle class="n" cx="182" cy="206" r="3.4"/><circle class="n" cx="802" cy="316" r="3.4"/><circle class="n" cx="1051" cy="135" r="3.4"/><circle class="n" cx="713" cy="242" r="2.8"/><circle class="n" cx="1008" cy="388" r="2.2"/><circle class="n" cx="797" cy="34" r="3.4"/><circle class="halo" cx="1046" cy="42" r="11"/><circle class="hub" cx="1046" cy="42" r="4.5"/><circle class="n" cx="315" cy="12" r="2.8"/><circle class="n" cx="936" cy="360" r="2.2"/><circle class="n" cx="471" cy="170" r="2.8"/><circle class="halo" cx="251" cy="75" r="11"/><circle class="hub" cx="251" cy="75" r="4.5"/><circle class="n" cx="63" cy="10" r="2.8"/><circle class="n" cx="122" cy="155" r="2.8"/><circle class="n" cx="1049" cy="256" r="2.2"/><circle class="n" cx="303" cy="149" r="2.2"/><circle class="n" cx="559" cy="204" r="2.2"/><circle class="halo" cx="1141" cy="221" r="11"/><circle class="hub" cx="1141" cy="221" r="4.5"/><circle class="n" cx="652" cy="21" r="2.8"/><circle class="n" cx="1174" cy="355" r="3.4"/><circle class="n" cx="926" cy="223" r="2.8"/><circle class="n" cx="621" cy="152" r="2.8"/><circle class="n" cx="831" cy="393" r="2.8"/><circle class="n" cx="1124" cy="405" r="3.4"/><circle class="n" cx="438" cy="98" r="2.2"/><circle class="n" cx="1080" cy="346" r="2.8"/><circle class="n" cx="947" cy="143" r="2.8"/><circle class="n" cx="1166" cy="168" r="2.8"/><circle class="halo" cx="1136" cy="300" r="11"/><circle class="hub" cx="1136" cy="300" r="4.5"/><circle class="n" cx="1176" cy="273" r="2.8"/><circle class="n" cx="658" cy="62" r="2.2"/><circle class="n" cx="1120" cy="184" r="2.8"/><circle class="n" cx="1092" cy="152" r="2.2"/><circle class="n" cx="700" cy="372" r="2.8"/><circle class="n" cx="668" cy="140" r="2.8"/><circle class="n" cx="667" cy="324" r="2.8"/><circle class="n" cx="1052" cy="387" r="2.2"/><circle class="n" cx="87" cy="106" r="2.2"/><circle class="n" cx="264" cy="391" r="3.4"/><circle class="n" cx="867" cy="18" r="2.2"/><circle class="n" cx="749" cy="215" r="3.4"/><circle class="n" cx="126" cy="116" r="2.8"/><circle class="n" cx="685" cy="290" r="2.8"/><circle class="n" cx="962" cy="43" r="2.8"/><circle class="n" cx="286" cy="54" r="2.2"/><circle class="n" cx="366" cy="314" r="2.8"/><circle class="n" cx="600" cy="81" r="2.8"/><circle class="n" cx="22" cy="110" r="3.4"/><circle class="n" cx="880" cy="230" r="2.2"/><circle class="n" cx="570" cy="384" r="2.8"/><circle class="n" cx="983" cy="183" r="2.8"/><circle class="halo" cx="999" cy="293" r="11"/><circle class="hub" cx="999" cy="293" r="4.5"/><circle class="n" cx="338" cy="107" r="2.8"/><circle class="n" cx="551" cy="73" r="2.2"/><circle class="n" cx="371" cy="153" r="2.8"/><circle class="n" cx="241" cy="212" r="2.2"/><circle class="n" cx="901" cy="273" r="2.2"/><circle class="n" cx="1182" cy="70" r="3.4"/><circle class="halo" cx="753" cy="260" r="11"/><circle class="hub" cx="753" cy="260" r="4.5"/><circle class="halo" cx="875" cy="92" r="11"/><circle class="hub" cx="875" cy="92" r="4.5"/><circle class="n" cx="365" cy="237" r="2.8"/><circle class="halo" cx="831" cy="280" r="11"/><circle class="hub" cx="831" cy="280" r="4.5"/></g></svg>
+  <div class="wrap hero">
+    <div>
+      <h1>Jamie Hanson, PhD</h1>
+      <p class="role">Associate Professor, Department of Pediatrics<br>Medical College of Wisconsin</p>
+      <p class="tagline">Studying how early life stress shapes the developing brain, and why it raises risk for mental health problems.</p>
+      <ul class="links">
+        <li><a href="http://scholar.google.com/citations?user=--zcHSQAAAAJ&amp;hl=en">Google Scholar</a></li>
+        <li><a href="files/Hanson_CV_20261113.pdf">CV (Nov 2026)</a></li>
+        <li><a href="https://orcid.org/0000-0002-0469-8886">ORCID</a></li>
+        <li><a href="https://fcd.mcw.edu/?faculty/view/name/Jamie_Hanson_PhD/id/11436">MCW Profile</a></li>
+      </ul>
+    </div>
+    <img class="photo" src="files/hanson.jpg" alt="Jamie Hanson" onerror="this.remove()">
   </div>
+</div>
 
+<main class="wrap">
   <section id="about">
     <h2>About</h2>
     <p class="lead">My research focuses on the neural circuitry children and adolescents use to learn about different aspects of their environment, how such circuits are shaped by early life stress, and why neural changes due to this stress confer risks for negative outcomes. Through this work, I have found that the risks for different forms of psychopathology associated with early life stress are conveyed by specific alterations in brain circuitry responsible for reward and socio-emotional information processing.</p>
@@ -100,8 +156,45 @@
     <p>Before joining MCW, I was an associate professor in the University of Pittsburgh's Department of Psychology and a research scientist at Pitt's Learning Research &amp; Development Center. I received my Ph.D. from the University of Wisconsin&ndash;Madison, in a degree program that integrated developmental psychology, the neuroscience of emotion, public policy, and biostatistics. I completed postdoctoral fellowships at the Center for Developmental Science at the University of North Carolina at Chapel Hill, and in the Laboratory of Neurogenetics and Center for Child and Family Policy at Duke University.</p>
   </section>
 
+  <section id="research">
+    <h2>Research</h2>
+    <div class="themes"><article class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">
+<path class="fl" d="M30,60 C18,58 14,44 22,36 C20,24 34,16 44,20 C50,10 68,10 74,18 C86,14 100,24 98,36 C108,42 104,58 92,60 C88,68 74,70 68,64 C60,70 46,70 42,62 C36,66 30,64 30,60 Z"/>
+<path class="ln" d="M30,60 C18,58 14,44 22,36 C20,24 34,16 44,20 C50,10 68,10 74,18 C86,14 100,24 98,36 C108,42 104,58 92,60 C88,68 74,70 68,64 C60,70 46,70 42,62 C36,66 30,64 30,60 Z"/>
+<path class="ln" d="M70,65 C71,72 73,78 77,83 M86,61 C92,64 93,70 87,73"/>
+<path class="ln thin" d="M38,29 C45,33 42,41 51,44 M60,21 C57,31 66,35 63,45 M81,27 C76,35 85,40 82,49 M33,48 C41,49 45,56 54,54"/>
+<circle class="ac" cx="63" cy="45" r="4"/><circle class="ac2" cx="63" cy="45" r="9"/>
+</svg><h3>Early adversity &amp; the developing brain</h3><p>How poverty, maltreatment, and neglect shape the hippocampus, amygdala, prefrontal cortex, and white matter from infancy through adolescence.</p><a class="theme-link" href="#publications" data-q="adversity">Related papers &rarr;</a></article><article class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">
+<path class="ln thin" d="M18,62 L40,40 L62,52 L84,26 L104,38 M40,40 L44,72 L62,52 M84,26 L80,62 L104,38 M62,52 L80,62"/>
+<path class="ln acl" d="M18,62 L40,40 L62,52 L84,26"/>
+<circle class="nd" cx="18" cy="62" r="5"/><circle class="nd" cx="40" cy="40" r="5"/><circle class="nd" cx="62" cy="52" r="5"/>
+<circle class="nd" cx="44" cy="72" r="4"/><circle class="nd" cx="80" cy="62" r="4"/><circle class="nd" cx="104" cy="38" r="4"/>
+<circle class="ac2" cx="84" cy="26" r="12"/>
+<path class="ac" d="M84,17 L86.6,23.4 L93.5,23.9 L88.2,28.3 L89.9,35 L84,31.3 L78.1,35 L79.8,28.3 L74.5,23.9 L81.4,23.4 Z"/>
+</svg><h3>Reward &amp; socio-emotional circuits</h3><p>How stress alters the ventral striatum and related circuits for reward and social learning, and how those changes relate to depression, anxiety, and behavior problems.</p><a class="theme-link" href="#publications" data-q="reward">Related papers &rarr;</a></article><article class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">
+<path class="fl" d="M14,46 L42,22 L70,46 V78 H14 Z"/>
+<path class="ln" d="M8,50 L42,20 L76,50 M14,45 V78 H70 V45"/>
+<circle class="ln" cx="35" cy="50" r="5"/><path class="ln" d="M27,72 C27,62 43,62 43,72"/>
+<circle class="ln" cx="52" cy="58" r="3.5"/><path class="ln" d="M46,72 C46,65 58,65 58,72"/>
+<rect class="bar" x="84" y="60" width="7" height="18" rx="1.5"/>
+<rect class="bar" x="94" y="48" width="7" height="30" rx="1.5"/>
+<rect class="ac" x="104" y="34" width="7" height="44" rx="1.5"/>
+<path class="ln thin" d="M80,78 H114"/>
+</svg><h3>Family economics &amp; child mental health</h3><p>How family income, wealth, debt, and housing instability relate to children&rsquo;s development and mental health, with an eye toward policy.</p><a class="theme-link" href="#publications" data-q="wealth|income|economic|poverty|housing">Related papers &rarr;</a></article><article class="theme"><svg class="theme-art" viewBox="0 0 120 90" aria-hidden="true">
+<ellipse class="fl" cx="34" cy="38" rx="20" ry="25"/><ellipse class="ln" cx="34" cy="38" rx="20" ry="25"/>
+<ellipse class="fl" cx="44" cy="46" rx="20" ry="25"/><ellipse class="ln" cx="44" cy="46" rx="20" ry="25"/>
+<ellipse class="card" cx="54" cy="54" rx="20" ry="25"/><ellipse class="ln" cx="54" cy="54" rx="20" ry="25"/>
+<path class="ln thin" d="M54,31 V77 M42,46 C48,50 48,58 42,62 M66,46 C60,50 60,58 66,62"/>
+<path class="ln thin" d="M80,80 V22 M80,80 H114"/>
+<path class="ln acl" d="M83,74 L112,30"/>
+<circle class="nd" cx="87" cy="70" r="2.6"/><circle class="nd" cx="92" cy="58" r="2.6"/><circle class="nd" cx="96" cy="61" r="2.6"/>
+<circle class="nd" cx="101" cy="47" r="2.6"/><circle class="nd" cx="106" cy="42" r="2.6"/><circle class="nd" cx="109" cy="31" r="2.6"/>
+</svg><h3>Brain age &amp; reproducible neuroimaging</h3><p>Testing the reliability of brain age algorithms, MRI quality, and segmentation tools, and using preregistered and multiverse designs.</p><a class="theme-link" href="#publications" data-q="brain age|reliability|quality">Related papers &rarr;</a></article></div>
+  </section>
+
   <section id="publications">
     <h2>Publications</h2>
+    <figure class="chart-wrap"><figcaption>Papers per year <span>(the 78 listed below; click a bar to jump to that year)</span></figcaption><div class="chart-box"><svg class="chart" viewBox="0 0 760 230" role="img" aria-label="Bar chart of publications per year, 2009 to 2026"><line class="grid" x1="34" x2="752" y1="202.0" y2="202.0"/><text class="tick" x="28" y="206.0" text-anchor="end">0</text><line class="grid" x1="34" x2="752" y1="156.0" y2="156.0"/><text class="tick" x="28" y="160.0" text-anchor="end">3</text><line class="grid" x1="34" x2="752" y1="110.0" y2="110.0"/><text class="tick" x="28" y="114.0" text-anchor="end">6</text><line class="grid" x1="34" x2="752" y1="64.0" y2="64.0"/><text class="tick" x="28" y="68.0" text-anchor="end">9</text><line class="grid" x1="34" x2="752" y1="18.0" y2="18.0"/><text class="tick" x="28" y="22.0" text-anchor="end">12</text><path class="bar" d="M35.0,202 V175.3 Q35.0,171.3 39.0,171.3 H68.9 Q72.9,171.3 72.9,175.3 V202 Z"/><rect class="hit" x="34.0" y="18" width="39.9" height="212" data-tip="2009: 2 papers" data-year="2009"><title>2009: 2 papers</title></rect><path class="bar" d="M74.9,202 V190.7 Q74.9,186.7 78.9,186.7 H108.8 Q112.8,186.7 112.8,190.7 V202 Z"/><rect class="hit" x="73.9" y="18" width="39.9" height="212" data-tip="2010: 1 paper" data-year="2010"><title>2010: 1 paper</title></rect><text class="tick" x="93.8" y="222" text-anchor="middle">2010</text><path class="bar" d="M114.8,202 V190.7 Q114.8,186.7 118.8,186.7 H148.7 Q152.7,186.7 152.7,190.7 V202 Z"/><rect class="hit" x="113.8" y="18" width="39.9" height="212" data-tip="2011: 1 paper" data-year="2011"><title>2011: 1 paper</title></rect><path class="bar" d="M154.7,202 V160.0 Q154.7,156.0 158.7,156.0 H188.6 Q192.6,156.0 192.6,160.0 V202 Z"/><rect class="hit" x="153.7" y="18" width="39.9" height="212" data-tip="2012: 3 papers" data-year="2012"><title>2012: 3 papers</title></rect><text class="tick" x="173.6" y="222" text-anchor="middle">2012</text><path class="bar" d="M194.6,202 V175.3 Q194.6,171.3 198.6,171.3 H228.4 Q232.4,171.3 232.4,175.3 V202 Z"/><rect class="hit" x="193.6" y="18" width="39.9" height="212" data-tip="2013: 2 papers" data-year="2013"><title>2013: 2 papers</title></rect><path class="bar" d="M234.4,202 V190.7 Q234.4,186.7 238.4,186.7 H268.3 Q272.3,186.7 272.3,190.7 V202 Z"/><rect class="hit" x="233.4" y="18" width="39.9" height="212" data-tip="2014: 1 paper" data-year="2014"><title>2014: 1 paper</title></rect><text class="tick" x="253.4" y="222" text-anchor="middle">2014</text><path class="bar" d="M274.3,202 V98.7 Q274.3,94.7 278.3,94.7 H308.2 Q312.2,94.7 312.2,98.7 V202 Z"/><rect class="hit" x="273.3" y="18" width="39.9" height="212" data-tip="2015: 7 papers" data-year="2015"><title>2015: 7 papers</title></rect><path class="bar" d="M314.2,202 V190.7 Q314.2,186.7 318.2,186.7 H348.1 Q352.1,186.7 352.1,190.7 V202 Z"/><rect class="hit" x="313.2" y="18" width="39.9" height="212" data-tip="2016: 1 paper" data-year="2016"><title>2016: 1 paper</title></rect><text class="tick" x="333.2" y="222" text-anchor="middle">2016</text><path class="bar" d="M354.1,202 V144.7 Q354.1,140.7 358.1,140.7 H388.0 Q392.0,140.7 392.0,144.7 V202 Z"/><rect class="hit" x="353.1" y="18" width="39.9" height="212" data-tip="2017: 4 papers" data-year="2017"><title>2017: 4 papers</title></rect><path class="bar" d="M394.0,202 V175.3 Q394.0,171.3 398.0,171.3 H427.9 Q431.9,171.3 431.9,175.3 V202 Z"/><rect class="hit" x="393.0" y="18" width="39.9" height="212" data-tip="2018: 2 papers" data-year="2018"><title>2018: 2 papers</title></rect><text class="tick" x="412.9" y="222" text-anchor="middle">2018</text><path class="bar" d="M433.9,202 V129.3 Q433.9,125.3 437.9,125.3 H467.8 Q471.8,125.3 471.8,129.3 V202 Z"/><rect class="hit" x="432.9" y="18" width="39.9" height="212" data-tip="2019: 5 papers" data-year="2019"><title>2019: 5 papers</title></rect><path class="bar" d="M473.8,202 V190.7 Q473.8,186.7 477.8,186.7 H507.7 Q511.7,186.7 511.7,190.7 V202 Z"/><rect class="hit" x="472.8" y="18" width="39.9" height="212" data-tip="2020: 1 paper" data-year="2020"><title>2020: 1 paper</title></rect><text class="tick" x="492.7" y="222" text-anchor="middle">2020</text><path class="bar" d="M513.7,202 V83.3 Q513.7,79.3 517.7,79.3 H547.6 Q551.6,79.3 551.6,83.3 V202 Z"/><rect class="hit" x="512.7" y="18" width="39.9" height="212" data-tip="2021: 8 papers" data-year="2021"><title>2021: 8 papers</title></rect><path class="bar" d="M553.6,202 V144.7 Q553.6,140.7 557.6,140.7 H587.4 Q591.4,140.7 591.4,144.7 V202 Z"/><rect class="hit" x="552.6" y="18" width="39.9" height="212" data-tip="2022: 4 papers" data-year="2022"><title>2022: 4 papers</title></rect><text class="tick" x="572.5" y="222" text-anchor="middle">2022</text><path class="bar" d="M593.4,202 V129.3 Q593.4,125.3 597.4,125.3 H627.3 Q631.3,125.3 631.3,129.3 V202 Z"/><rect class="hit" x="592.4" y="18" width="39.9" height="212" data-tip="2023: 5 papers" data-year="2023"><title>2023: 5 papers</title></rect><path class="bar" d="M633.3,202 V22.0 Q633.3,18.0 637.3,18.0 H667.2 Q671.2,18.0 671.2,22.0 V202 Z"/><rect class="hit" x="632.3" y="18" width="39.9" height="212" data-tip="2024: 12 papers" data-year="2024"><title>2024: 12 papers</title></rect><text class="val" x="652.3" y="12.0" text-anchor="middle">12</text><text class="tick" x="652.3" y="222" text-anchor="middle">2024</text><path class="bar" d="M673.2,202 V68.0 Q673.2,64.0 677.2,64.0 H707.1 Q711.1,64.0 711.1,68.0 V202 Z"/><rect class="hit" x="672.2" y="18" width="39.9" height="212" data-tip="2025: 9 papers" data-year="2025"><title>2025: 9 papers</title></rect><path class="bar" d="M713.1,202 V52.7 Q713.1,48.7 717.1,48.7 H747.0 Q751.0,48.7 751.0,52.7 V202 Z"/><rect class="hit" x="712.1" y="18" width="39.9" height="212" data-tip="2026: 10 papers" data-year="2026"><title>2026: 10 papers</title></rect><text class="val" x="732.1" y="42.7" text-anchor="middle">10</text><text class="tick" x="732.1" y="222" text-anchor="middle">2026</text><line class="axis" x1="34" x2="752" y1="202" y2="202"/></svg><div class="tip" hidden></div></div><details class="chart-table"><summary>Show as table</summary><table><thead><tr><th>Year</th><th>Papers</th></tr></thead><tbody><tr><td>2026</td><td>10</td></tr><tr><td>2025</td><td>9</td></tr><tr><td>2024</td><td>12</td></tr><tr><td>2023</td><td>5</td></tr><tr><td>2022</td><td>4</td></tr><tr><td>2021</td><td>8</td></tr><tr><td>2020</td><td>1</td></tr><tr><td>2019</td><td>5</td></tr><tr><td>2018</td><td>2</td></tr><tr><td>2017</td><td>4</td></tr><tr><td>2016</td><td>1</td></tr><tr><td>2015</td><td>7</td></tr><tr><td>2014</td><td>1</td></tr><tr><td>2013</td><td>2</td></tr><tr><td>2012</td><td>3</td></tr><tr><td>2011</td><td>1</td></tr><tr><td>2010</td><td>1</td></tr><tr><td>2009</td><td>2</td></tr></tbody></table></details></figure>
     <div class="pub-tools">
       <input id="q" type="search" placeholder="Search by title, author, journal, or year" aria-label="Search publications">
       <span id="count" aria-live="polite">78 publications</span>
@@ -270,9 +363,11 @@
     var heads = Array.prototype.slice.call(document.querySelectorAll('h3.year'));
     var text = items.map(function (li) { return li.textContent.toLowerCase(); });
     q.addEventListener('input', function () {
-      var terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+      var v = q.value.toLowerCase().trim(), shown = 0;
+      var any = v.indexOf('|') !== -1, terms = (any ? v.split('|') : v.split(/\s+/)).map(function (t) { return t.trim(); }).filter(Boolean);
       items.forEach(function (li, i) {
-        var hit = terms.every(function (t) { return text[i].indexOf(t) !== -1; });
+        var has = function (t) { return text[i].indexOf(t) !== -1; };
+        var hit = !terms.length || (any ? terms.some(has) : terms.every(has));
         li.classList.toggle('hidden', !hit); if (hit) shown++;
       });
       heads.forEach(function (h) {
@@ -280,6 +375,22 @@
         h.classList.toggle('hidden', !list.querySelector('li:not(.hidden)'));
       });
       count.textContent = terms.length ? shown + ' of ' + items.length + ' publications' : items.length + ' publications';
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.theme-link'), function (a) {
+      a.addEventListener('click', function () { q.value = a.getAttribute('data-q'); q.dispatchEvent(new Event('input')); });
+    });
+    var box = document.querySelector('.chart-box'), tip = box && box.querySelector('.tip');
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('.hit'), function (r) {
+      r.addEventListener('mouseenter', function () {
+        var b = r.getBoundingClientRect(), o = box.getBoundingClientRect();
+        tip.textContent = r.getAttribute('data-tip'); tip.hidden = false;
+        tip.style.left = (b.left - o.left + b.width / 2) + 'px'; tip.style.top = (b.top - o.top + 24) + 'px';
+      });
+      r.addEventListener('mouseleave', function () { tip.hidden = true; });
+      r.addEventListener('click', function () {
+        var h = document.getElementById('y' + r.getAttribute('data-year'));
+        if (h) { q.value = ''; q.dispatchEvent(new Event('input')); h.scrollIntoView(); }
+      });
     });
   })();
 </script>
