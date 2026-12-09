@@ -41,13 +41,13 @@
   /* hero */
   .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding-top: 4rem; }
   .hero > * { position: relative; z-index: 1; }
-  .hero > .brain { position: absolute; z-index: 0; right: 0; top: 1.75rem; width: min(500px, 55vw); height: auto; }
-  .brain .b-fill { fill: var(--blue); fill-opacity: .045; }
-  .brain .b-line { fill: none; stroke: var(--blue); stroke-opacity: .32; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .brain .b-line.thin { stroke-opacity: .2; stroke-width: 1.5; }
-  .brain .b-tract { fill: none; stroke: var(--teal); stroke-opacity: .28; stroke-width: 1.6; stroke-linecap: round; }
-  .brain .b-node { fill: var(--paper); stroke: var(--teal); stroke-opacity: .5; stroke-width: 1.6; }
-  .brain .b-arrow { fill: none; stroke: var(--teal); stroke-opacity: .45; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .hero > .brain { position: absolute; z-index: 0; right: -1.5rem; top: 2.25rem; width: min(450px, 50vw); height: auto; }
+  .brain g[clip-path] { opacity: .6; }
+  .brain .b-fill { fill: var(--blue); fill-opacity: .06; }
+  .brain .b-sulci { fill: var(--blue); opacity: .16; }
+  .brain .b-fan { stroke: var(--teal); }
+  .brain .b-fan.a { stroke: var(--blue); }
+  .brain .b-line { fill: none; stroke: var(--blue); stroke-opacity: .45; stroke-width: 4; stroke-linejoin: round; }
   .hero h1 { font: 600 clamp(2.75rem, 6.5vw, 4.5rem)/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
   .affil { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .affil li { font: 600 .875rem/1 var(--sans); padding: .5rem .85rem; border-radius: 999px; background: var(--wash);
@@ -137,7 +137,7 @@
     .brand { font-size: 1rem; }
     .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 1.25rem; }
     .photo { width: 150px; height: 182px; order: -1; margin: 0; border-radius: 14px; }
-    .hero > .brain { width: 380px; right: -6rem; top: 1.5rem; transform: none; }
+    .hero > .brain { width: 290px; right: -4.5rem; top: 1.25rem; }
     .tagline { font-size: 1.25rem; }
     .stages span { font-size: .75rem; }
     .stages span:first-child { transform: translateX(.5rem); }

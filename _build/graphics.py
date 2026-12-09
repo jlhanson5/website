@@ -159,35 +159,20 @@ def trajectory_figure():
 
 
 def brain_art():
-    """Faint lateral brain outline with white-matter tract curves, drawn behind the hero photo."""
-    outline = ("M120,250 C95,190 120,120 185,85 C240,50 320,40 390,55 C460,68 520,110 545,170 "
-               "C565,215 555,262 522,288 C498,306 462,306 440,298 C420,300 400,305 385,318 "
-               "C370,330 345,330 320,322 C285,330 245,328 215,315 C175,308 140,290 120,250 Z")
-    detail = [
-        "M440,298 C470,305 494,330 480,352 C464,374 420,372 402,352 C394,340 394,326 402,318",  # cerebellum
-        "M372,326 C376,352 372,384 364,414 M404,352 C400,376 396,398 394,416",                   # brainstem
-        "M212,252 C258,232 320,228 368,240 C394,246 410,240 426,226",                            # lateral sulcus
-        "M330,50 C322,92 342,120 318,160 C305,184 318,206 304,226",                              # central sulcus
-        "M228,272 C276,262 330,262 372,276",                                                     # temporal sulcus
-        "M170,120 C196,140 190,170 214,190 M258,66 C254,98 276,112 266,140 "
-        "M430,72 C420,104 446,124 432,156 M496,128 C478,150 500,178 484,204",
-    ]
-    tracts = [
-        "M150,215 C230,150 420,140 530,200",
-        "M140,235 C240,190 420,185 525,240",
-        "M160,260 C260,220 400,225 470,270",
-        "M330,240 C300,170 250,120 200,95",
-        "M330,240 C330,170 345,110 360,62",
-        "M330,240 C380,180 430,130 470,95",
-        "M330,240 C410,215 480,200 545,185",
-    ]
-    nodes = [(150, 215), (200, 95), (360, 62), (470, 95), (330, 240), (530, 200), (470, 270), (160, 260)]
-    out = ['<svg class="brain" viewBox="80 20 520 420" aria-hidden="true">',
-           f'<path class="b-fill" d="{outline}"/>',
-           "".join(f'<path class="b-tract" d="{d}"/>' for d in tracts),
-           f'<path class="b-line" d="{outline}"/>',
-           "".join(f'<path class="b-line thin" d="{d}"/>' for d in detail),
-           "".join(f'<circle class="b-node" cx="{x}" cy="{y}" r="5"/>' for x, y in nodes),
-           '<path class="b-arrow" d="M545,185 L600,170 M588,160 L600,170 L590,182"/>',
-           "</svg>"]
-    return "".join(out)
+    """Lab brain (MNI152-derived lateral outline with trajectory fan, from forwardlab-mke.com),
+    recolored for a light background via CSS classes."""
+    import os, re
+    svg = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "lab-brain.svg"), encoding="utf-8").read()
+    svg = re.sub(r"<!--.*?-->", "", svg, flags=re.S)
+    svg = re.sub(r'<rect width="800" height="600"[^>]*/>', "", svg)
+    svg = re.sub(r'<linearGradient id="base".*?</linearGradient>', "", svg, flags=re.S)
+    svg = svg.replace('viewBox="0 0 800 600" width="800" height="600"',
+                      'class="brain" viewBox="168 100 466 404" aria-hidden="true"')
+    svg = svg.replace('id="brainClip"', 'id="hbClip"').replace("url(#brainClip)", "url(#hbClip)")
+    svg = svg.replace('fill="#0b7cc9"/>', 'class="b-fill"/>', 1)
+    svg = svg.replace('stroke="#7eb8e0"', 'class="b-fan a"').replace('stroke="#c1ddf4"', 'class="b-fan b"')
+    svg = svg.replace('<g fill="#005a9c" opacity="0.35">', '<g class="b-sulci">')
+    svg = svg.replace('fill="none" stroke="#fff" stroke-width="5.6" stroke-linejoin="round"', 'class="b-line"')
+    svg = svg.replace('xmlns="http://www.w3.org/2000/svg" ', "")
+    assert "#fff" not in svg and "#0074c8" not in svg, "unexpected colors left in lab-brain.svg"
+    return svg.strip()
