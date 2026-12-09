@@ -75,14 +75,14 @@ ICONS = {
 }
 
 THEMES = [
-    ("brain", "Stress &amp; the developing brain",
-     "How stress in childhood, including poverty, maltreatment, and neglect, shapes the hippocampus, amygdala, prefrontal cortex, and white matter from infancy through adolescence.",
-     "stress|adversity|maltreatment|neglect"),
-    ("reward", "Emotion, reward &amp; mental health",
-     "How children learn from rewards and regulate emotions, how stress alters the circuits behind both, and what that means for depression, anxiety, and behavior problems.",
+    ("brain", "Stress, resilience &amp; the developing brain",
+     "How hard experiences in childhood, such as poverty, maltreatment, or neglect, relate to development of the hippocampus, amygdala, prefrontal cortex, and white matter, and what supports healthy development.",
+     "stress|adversity|maltreatment|neglect|resilien"),
+    ("reward", "Emotion, reward &amp; wellbeing",
+     "How children learn from rewards and manage emotions, how experience shapes the circuits behind both, and how these skills support mental health.",
      "reward|emotion|affect|depress|anxi"),
     ("family", "Wealth, income &amp; families",
-     "How family income, wealth, debt, and housing relate to children&rsquo;s brains and mental health, with an eye toward policy.",
+     "How family income, wealth, debt, and housing relate to children&rsquo;s brains and wellbeing, and which policies might help families thrive.",
      "wealth|income|economic|poverty|housing|debt"),
     ("methods", "Brain age &amp; reproducible neuroimaging",
      "Testing the reliability of brain age algorithms, MRI quality, and segmentation tools, and using preregistered and multiverse designs.",
@@ -151,9 +151,26 @@ def _traj_svg(w, h, n, seed, extra, foot, sw_scale=1.0):
     return "".join(out), stages
 
 
+def _brain_behind(svg, w, h, hfrac, cx, cy):
+    """Insert a faint brain (MNI152-derived outline and sulci, from the ForWARD Lab art) behind the curves."""
+    import json, os
+    b = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "brain_paths.json")))
+    bw, bh = 612, 518
+    s = h * hfrac / bh
+    x, y = w * cx - bw * s / 2, h * cy - bh * s / 2
+    g = (f'<g class="bb" transform="translate({x:.1f} {y:.1f}) scale({s:.4f})">'
+         f'<path class="bf" d="{b["outline"]}"/>'
+         '<g class="bs">' + "".join(f'<path d="{d}"/>' for d in b["sulci"]) + "</g>"
+         f'<path class="bo" d="{b["outline"]}"/></g>')
+    i = svg.index(">") + 1
+    return svg[:i] + g + svg[i:]
+
+
 def trajectory_figure():
     lg, stages = _traj_svg(1200, 270, 14, 11, "traj-lg", 26)
     sm, _ = _traj_svg(600, 300, 10, 11, "traj-sm", 2, 0.8)
+    lg = _brain_behind(lg, 1200, 270, 1.15, .86, .42)   # brain sits at the adolescence end
+    sm = _brain_behind(sm, 600, 300, .75, .76, .38)
     labels = "".join(f'<span style="left:{t * 100:.0f}%">{lab}</span>' for t, lab in stages)
     return f'<div class="traj-wrap">{lg}{sm}<div class="stages">{labels}</div></div>'
 
