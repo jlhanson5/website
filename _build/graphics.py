@@ -118,7 +118,7 @@ def _traj_svg(w, h, n, seed, extra, foot, sw_scale=1.0):
     x0, y0, x1 = 24, h - foot - 14, w - 24
     top, bot = 14, h - foot - 36
     out = [f'<svg class="traj {extra}" viewBox="0 0 {w} {h}" aria-hidden="true">']
-    stages = [(0.0, "Infancy"), (0.3, "Childhood"), (0.64, "Adolescence")]
+    stages = [(0.0, "Infancy"), (0.26, "Childhood"), (0.55, "Adolescence"), (0.84, "Adulthood")]
     for t, label in stages:
         x = x0 + t * (x1 - x0)
         if t > 0:
