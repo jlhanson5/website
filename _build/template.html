@@ -22,7 +22,7 @@
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.65 var(--serif);
+  body { overflow-x: clip; margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.65 var(--serif);
          font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
   a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
   a:hover { text-decoration-thickness: 2px; }
@@ -39,7 +39,15 @@
   .top nav a:hover { color: var(--ink); }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; padding-top: 4.5rem; }
+  .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; padding-top: 4rem; }
+  .hero > * { position: relative; z-index: 1; }
+  .hero > .brain { position: absolute; z-index: 0; right: 0; top: 1.75rem; width: min(500px, 55vw); height: auto; }
+  .brain .b-fill { fill: var(--blue); fill-opacity: .045; }
+  .brain .b-line { fill: none; stroke: var(--blue); stroke-opacity: .32; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .brain .b-line.thin { stroke-opacity: .2; stroke-width: 1.5; }
+  .brain .b-tract { fill: none; stroke: var(--teal); stroke-opacity: .28; stroke-width: 1.6; stroke-linecap: round; }
+  .brain .b-node { fill: var(--paper); stroke: var(--teal); stroke-opacity: .5; stroke-width: 1.6; }
+  .brain .b-arrow { fill: none; stroke: var(--teal); stroke-opacity: .45; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hero h1 { font: 600 clamp(2.75rem, 6.5vw, 4.5rem)/1 var(--serif); letter-spacing: -0.02em; margin: 0; }
   .affil { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .affil li { font: 600 .875rem/1 var(--sans); padding: .5rem .85rem; border-radius: 999px; background: var(--wash);
@@ -49,7 +57,7 @@
   .role { font: 400 1.0625rem/1.5 var(--sans); color: var(--graphite); margin: 1.1rem 0 0; }
   .tagline { font: italic 400 1.5rem/1.4 var(--serif); margin: 1.6rem 0 0; max-width: 30em; }
   .hero-links { font: 600 .9375rem/1 var(--sans); margin: 1.75rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; }
-  .photo { width: 188px; height: 188px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--blue), 0 0 0 8px var(--teal); margin: 0 8px 8px 0; }
+  .photo { display: block; width: 224px; height: 272px; border-radius: 18px; object-fit: cover; object-position: 50% 30%; margin-right: 3.5rem; box-shadow: 0 1px 2px rgba(16,40,38,.08), 0 10px 28px rgba(16,40,38,.12); }
 
   .traj-wrap { position: relative; margin: 2.75rem 0 0; }
   .traj { display: block; width: 100%; height: auto; overflow: visible; }
@@ -128,7 +136,8 @@
     .top nav a { margin-left: 1rem; font-size: .8125rem; }
     .brand { font-size: 1rem; }
     .hero { grid-template-columns: 1fr; padding-top: 2.5rem; gap: 1.25rem; }
-    .photo { width: 112px; height: 112px; order: -1; margin-left: 8px; }
+    .photo { width: 150px; height: 182px; order: -1; margin: 0; border-radius: 14px; }
+    .hero > .brain { width: 380px; right: -6rem; top: 1.5rem; transform: none; }
     .tagline { font-size: 1.25rem; }
     .stages span { font-size: .75rem; }
     .stages span:first-child { transform: translateX(.5rem); }
@@ -174,6 +183,7 @@
         <li><a href="https://fcd.mcw.edu/?faculty/view/name/Jamie_Hanson_PhD/id/11436">MCW profile</a></li>
       </ul>
     </div>
+    {{BRAIN}}
     <img class="photo" src="files/hanson.webp" width="600" height="600" alt="Jamie Hanson, smiling, wearing clear-framed glasses and a navy blazer">
   </div>
   {{HERO_ART}}
@@ -183,9 +193,7 @@
   <section class="sec" id="about">
     <h2>About</h2>
     <div class="body">
-      <p class="lead">My research focuses on the neural circuitry children and adolescents use to learn about different aspects of their environment, how such circuits are shaped by early life stress, and why neural changes due to this stress confer risks for negative outcomes. Through this work, I have found that the risks for different forms of psychopathology associated with early life stress are conveyed by specific alterations in brain circuitry responsible for reward and socio-emotional information processing.</p>
-      <p>I am an associate professor in the Department of Pediatrics, Division of <a href="https://www.mcw.edu/departments/pediatrics/divisions/Pediatric-Psychology-and-Developmental-Medicine">Pediatric Psychology and Developmental Medicine</a>, at the Medical College of Wisconsin. I also serve as an associate editor of <em>Developmental Cognitive Neuroscience</em>.</p>
-      <p>Before joining MCW, I was an associate professor in the University of Pittsburgh's Department of Psychology and a research scientist at Pitt's Learning Research &amp; Development Center. I received my Ph.D. from the University of Wisconsin&ndash;Madison, in a degree program that integrated developmental psychology, the neuroscience of emotion, public policy, and biostatistics. I completed postdoctoral fellowships at the Center for Developmental Science at the University of North Carolina at Chapel Hill, and in the Laboratory of Neurogenetics and Center for Child and Family Policy at Duke University.</p>
+      <p class="lead">I study the neural circuits children and adolescents use to learn about their world, how early life stress shapes those circuits, and why those changes, especially in circuits for reward and socio-emotional processing, raise risk for mental health problems. I am an associate professor of pediatrics in the Division of <a href="https://www.mcw.edu/departments/pediatrics/divisions/Pediatric-Psychology-and-Developmental-Medicine">Pediatric Psychology and Developmental Medicine</a> at the Medical College of Wisconsin, direct the <a href="https://forwardlab-mke.com/">ForWARD Lab</a>, and serve as an associate editor of <em>Developmental Cognitive Neuroscience</em>. Previously at the University of Pittsburgh; PhD, University of Wisconsin&ndash;Madison; postdoctoral training at Duke and UNC Chapel Hill.</p>
     </div>
   </section>
 

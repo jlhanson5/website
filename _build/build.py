@@ -44,7 +44,7 @@ for y, items in groups:
     out.append("</ol></div>")
 
 page = open(os.path.join(here, "template.html"), encoding="utf-8").read()
-for k, v in {"{{HERO_ART}}": graphics.trajectory_figure(), "{{THEMES}}": graphics.themes_html(), "{{PUBS}}": "\n".join(out), "{{N}}": str(len(pubs))}.items():
+for k, v in {"{{HERO_ART}}": graphics.trajectory_figure(), "{{BRAIN}}": graphics.brain_art(), "{{THEMES}}": graphics.themes_html(), "{{PUBS}}": "\n".join(out), "{{N}}": str(len(pubs))}.items():
     page = page.replace(k, v)
 assert "{{" not in page
 open(sys.argv[1], "w", encoding="utf-8").write(page)
